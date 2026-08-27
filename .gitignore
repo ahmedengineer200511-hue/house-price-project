@@ -1,2 +1,4 @@
 backend/models/house_price.pkl
 notebooks/data/house_prices.csv
+notebooks/house_price.pkl
+*.pkl
