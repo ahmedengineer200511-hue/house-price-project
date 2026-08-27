@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقدير أسعار العقارات | مدعوم بالذكاء الاصطناعي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0056b3; 
+            --secondary-color: #28a745;
+            --font-main: 'Tajawal', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-main);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(45deg, #e0e7ff, #f0f2f5, #d4e0ff);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            overflow-x: hidden;
+        }
+
+        /* أنيميشن تدرج الألوان في الخلفية */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ستايل البيوت المتحركة في الخلفية */
+        .area {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1; /* عشان تفضل ورا الفورم */
+        }
+        .circles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+        }
+        .circles li {
+            position: absolute;
+            display: block;
+            list-style: none;
+            width: 40px;
+            height: 40px;
+            font-size: 40px;
+            animation: animate 25s linear infinite;
+            bottom: -150px;
+            opacity: 0.15; /* شفافية خفيفة عشان متزعجش العين */
+        }
+
+        /* توزيع البيوت بسرعات وأحجام مختلفة */
+        .circles li:nth-child(1) { left: 25%; font-size: 80px; animation-delay: 0s; }
+        .circles li:nth-child(2) { left: 10%; font-size: 40px; animation-delay: 2s; animation-duration: 12s; }
+        .circles li:nth-child(3) { left: 70%; font-size: 60px; animation-delay: 4s; }
+        .circles li:nth-child(4) { left: 40%; font-size: 50px; animation-delay: 0s; animation-duration: 18s; }
+        .circles li:nth-child(5) { left: 65%; font-size: 40px; animation-delay: 0s; }
+        .circles li:nth-child(6) { left: 75%; font-size: 90px; animation-delay: 3s; }
+        .circles li:nth-child(7) { left: 35%; font-size: 120px; animation-delay: 7s; }
+        .circles li:nth-child(8) { left: 50%; font-size: 55px; animation-delay: 15s; animation-duration: 45s; }
+        .circles li:nth-child(9) { left: 20%; font-size: 35px; animation-delay: 2s; animation-duration: 35s; }
+        .circles li:nth-child(10) { left: 85%; font-size: 100px; animation-delay: 0s; animation-duration: 11s; }
+
+        @keyframes animate {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.2; }
+            100% { transform: translateY(-1000px) rotate(360deg); opacity: 0; }
+        }
+
+        /* تأثير الزجاج (Glassmorphism) للفورم الأساسية */
+        .app-container {
+            width: 100%;
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.85); /* أبيض شفاف */
+            backdrop-filter: blur(12px); /* عمل بلور للخلفية */
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .app-header { text-align: center; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 2px solid rgba(0,0,0,0.05); }
+        .app-title { margin: 0; font-size: 32px; color: #1a1a1a; font-weight: 700; }
+        .app-subtitle { margin: 8px 0 0; font-size: 16px; color: #666; font-weight: 500; }
+
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .form-group { margin-bottom: 10px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: #444; font-size: 15px; }
+
+        input, select {
+            width: 100%; padding: 14px 15px; border: 1px solid #d1d5db;
+            border-radius: 10px; box-sizing: border-box; font-family: var(--font-main);
+            font-size: 15px; background: rgba(255, 255, 255, 0.9); transition: all 0.3s ease;
+        }
+        input:focus, select:focus { border-color: var(--primary-color); box-shadow: 0 0 0 4px rgba(0, 86, 179, 0.1); outline: none; }
+
+        .submit-btn {
+            grid-column: 1 / -1; width: 100%; padding: 16px; margin-top: 20px;
+            background: linear-gradient(45deg, #0056b3, #007bff); color: white; border: none;
+            border-radius: 10px; font-size: 18px; font-weight: 700; cursor: pointer;
+            transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+        }
+        .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0, 123, 255, 0.4); }
+        .submit-btn:active { transform: translateY(1px); }
+
+        .result-card {
+            grid-column: 1 / -1; margin-top: 30px; padding: 25px;
+            background: linear-gradient(135deg, #e6fffa 0%, #c6f6d5 100%);
+            border-radius: 12px; text-align: center; display: none;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.15); animation: fadeIn 0.5s ease-out;
+        }
+        .result-title { margin: 0 0 10px; font-size: 18px; color: #2f855a; font-weight: 600; }
+        .result-price { margin: 0; font-size: 36px; color: #22543d; font-weight: 700; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <!-- خلفية البيوت المتحركة -->
+    <div class="area" >
+        <ul class="circles">
+            <li>🏠</li><li>🏢</li><li>🏡</li><li>🔑</li><li>🏠</li>
+            <li>🏢</li><li>🏡</li><li>🌲</li><li>🏠</li><li>🔑</li>
+        </ul>
+    </div>
+
+    <!-- فورم الموقع -->
+    <div class="app-container">
+        <div class="app-header">
+            <h1 class="app-title">الخبير العقاري الذكي</h1>
+            <p class="app-subtitle">أدخل مواصفات وحدتك وسنقوم بتخمين السعر عبر الذكاء الاصطناعي</p>
+        </div>
+        
+        <form id="predictionForm" onsubmit="event.preventDefault(); predictPrice();" class="form-grid">
+            <div class="form-group"><label>المكان (Location)</label><input type="text" id="location" value="other" placeholder="مثلاً: Whitefield"></div>
+            <div class="form-group"><label>المساحة بالقدم المربع</label><input type="number" id="carpet_area_sqft" value="1200"></div>
+            <div class="form-group"><label>رقم الدور (Floor)</label><input type="number" id="floor_num" value="2"></div>
+            <div class="form-group"><label>عدد الحمامات</label><input type="number" id="bathroom" value="2"></div>
+            <div class="form-group"><label>عدد البلكونات</label><input type="number" id="balcony" value="1"></div>
+            
+            <div class="form-group"><label>الفرش (Furnishing)</label>
+                <select id="furnishing"><option value="Unfurnished">بدون فرش</option><option value="Semi-Furnished">نصف مفروش</option><option value="Furnished">مفروش بالكامل</option></select>
+            </div>
+            <div class="form-group"><label>نوع المعاملة</label>
+                <select id="transaction"><option value="Resale">إعادة بيع (Resale)</option><option value="New Property">عقار جديد</option></select>
+            </div>
+            <div class="form-group"><label>الملكية (Ownership)</label>
+                <select id="ownership"><option value="Freehold">تمليك حر</option><option value="Leasehold">حق انتفاع</option></select>
+            </div>
+            <div class="form-group"><label>الواجهة (Facing)</label>
+                <select id="facing"><option value="North">شمال</option><option value="East">شرق</option><option value="South">جنوب</option><option value="West">غرب</option></select>
+            </div>
+
+            <button type="submit" class="submit-btn">✨ احسب السعر المتوقع الآن</button>
+
+            <div id="resultCard" class="result-card">
+                <p class="result-title">القيمة التقديرية للعقار:</p>
+                <p id="predictedPrice" class="result-price">--</p>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        async function predictPrice() {
+            const data = {
+                location: document.getElementById('location').value,
+                carpet_area_sqft: parseFloat(document.getElementById('carpet_area_sqft').value),
+                floor_num: parseInt(document.getElementById('floor_num').value),
+                bathroom: parseInt(document.getElementById('bathroom').value),
+                balcony: parseInt(document.getElementById('balcony').value),
+                furnishing: document.getElementById('furnishing').value,
+                transaction: document.getElementById('transaction').value,
+                ownership: document.getElementById('ownership').value,
+                facing: document.getElementById('facing').value
+            };
+
+            const resultCard = document.getElementById('resultCard');
+            const priceSpan = document.getElementById('predictedPrice');
+
+            resultCard.style.display = 'block';
+            priceSpan.innerHTML = "جاري التحليل... ⏳";
+            priceSpan.style.color = "#2f855a";
+
+            try {
+                const response = await fetch('http://localhost:8000/predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                
+                if (!response.ok) throw new Error('API Error');
+
+                const result = await response.json();
+                
+                priceSpan.innerHTML = Math.round(result.predicted_price).toLocaleString('en-US') + " ₹";
+                priceSpan.style.color = "#22543d"; 
+
+            } catch (error) {
+                priceSpan.innerHTML = "حدث خطأ في الاتصال بالخادم!";
+                priceSpan.style.color = "#c53030";
+                console.error('Error:', error);
+            }
+        }
+    </script>
+</body>
+</html>
